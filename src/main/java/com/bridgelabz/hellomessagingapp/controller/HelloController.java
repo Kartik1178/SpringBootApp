@@ -22,6 +22,7 @@ import com.bridgelabz.hellomessagingapp.dto.UserDTO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -53,5 +54,11 @@ public class HelloController {
     @PostMapping("/post")
     public String sayHelloWithPost(@RequestBody UserDTO userDTO) {
         return "Hello " + userDTO.getFirstName() + " " + userDTO.getLastName() + " from BridgeLabz";
+    }
+
+    // UC5: Handles PUT /hello/put/{firstName}?lastName=Taylor - firstName via path variable, lastName via query param
+    @PutMapping("/put/{firstName}")
+    public String sayHelloWithPut(@PathVariable String firstName, @RequestParam String lastName) {
+        return "Hello " + firstName + " " + lastName + " from BridgeLabz";
     }
 }
