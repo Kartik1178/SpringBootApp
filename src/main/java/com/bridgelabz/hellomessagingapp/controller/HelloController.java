@@ -20,6 +20,7 @@ package com.bridgelabz.hellomessagingapp.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -30,5 +31,11 @@ public class HelloController {
     @GetMapping
     public String sayHello() {
         return "Hello from BridgeLabz";
+    }
+
+    // UC2: Handles GET /hello/query?name=Mark - returns greeting using a query parameter
+    @GetMapping("/query")
+    public String sayHelloWithQueryParam(@RequestParam String name) {
+        return "Hello " + name + " from BridgeLabz";
     }
 }
